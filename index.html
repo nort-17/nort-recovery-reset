@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORT Fat Loss Recovery Reset</title>
+    <meta name="description" content="Take the NORT Fat Loss Recovery Score quiz and get a personalised 7-day recovery reset plan.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --lime: #C3F74A;
+            --lime-dark: #A0D030;
+            --lime-soft: rgba(195, 247, 74, 0.1);
+            --lime-border: rgba(195, 247, 74, 0.28);
+            --bg: #0E0E0E;
+            --surface: #1C1C1C;
+            --surface-2: #151515;
+            --border: #2A2A2A;
+            --text: #FFFFFF;
+            --muted: #A7A7A7;
+            --muted-2: #777777;
+            --red: #FF4D4D;
+            --yellow: #F5C542;
+            --green: #6FE28B;
+            --blue: #6A9BCC;
+            --radius-card: 12px;
+            --radius-btn: 8px;
+            --shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "DM Sans", Arial, sans-serif;
+            line-height: 1.55;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            border: 0;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .app {
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .wrap {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(14, 14, 14, 0.88);
+            backdrop-filter: blur(14px);
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 70px;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            background: var(--lime);
+            color: var(--bg);
+            font-weight: 800;
+            letter-spacing: 0;
+        }
+
+        .brand-name {
+            font-weight: 800;
+            color: var(--lime);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .topbar-note {
+            color: var(--muted);
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .screen {
+            display: none;
+            padding: 42px 0 72px;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeUp 0.24s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+            gap: 42px;
+            align-items: center;
+            min-height: calc(100vh - 150px);
+        }
+
+        .eyebrow {
+            color: var(--lime);
+            text-transform: uppercase;
+            letter-spacing: 0.13em;
+            font-weight: 800;
+            font-size: 12px;
+            margin-bottom: 14px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            letter-spacing: 0;
+            line-height: 1.08;
+        }
+
+        h1 {
+            font-size: clamp(38px, 6vw, 68px);
+            font-weight: 800;
+            max-width: 760px;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        h3 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .lead {
+            color: #D6D6D6;
+            font-size: 18px;
+            max-width: 680px;
+            margin-bottom: 28px;
+        }
+
+        .subcopy {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn-primary,
+        .btn-secondary,
+        .btn-ghost {
+            min-height: 50px;
+            border-radius: var(--radius-btn);
+            padding: 14px 20px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+        }
+
+        .btn-primary {
+            background: var(--lime);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            background: var(--lime-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--lime-border);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--muted);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            color: var(--text);
+            border-color: var(--muted-2);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn-disabled,
+        button:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 28px;
+            max-width: 620px;
+        }
+
+        .stat {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: 18px;
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--lime);
+            font-size: 28px;
+            line-height: 1;
+            margin-bottom: 7px;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .hero-panel,
+        .card,
+        .section-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+        }
+
+        .hero-panel {
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .score-preview {
+            display: grid;
+            gap: 16px;
+        }
+
+        .meter {
+            height: 12px;
+            background: #333333;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 72%;
+            border-radius: inherit;
+            background: var(--lime);
+        }
+
+        .preview-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .preview-row:last-child {
+            border-bottom: 0;
+        }
+
+        .preview-row strong {
+            color: var(--text);
+        }
+
+        .progress-shell {
+            margin-bottom: 28px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .quiz-layout {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .question-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: clamp(22px, 4vw, 36px);
+        }
+
+        .question-text {
+            font-size: clamp(25px, 4vw, 38px);
+            font-weight: 800;
+            line-height: 1.12;
+            margin-bottom: 24px;
+        }
+
+        .options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option {
+            width: 100%;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--surface-2);
+            color: var(--text);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: 16px;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            border-color: var(--lime-border);
+            background: var(--lime-soft);
+        }
+
+        .option.selected {
+            border-color: var(--lime);
+            background: var(--lime-soft);
+        }
+
+        .option-score {
+            width: 32px;
+            height: 32px;
+            flex: 0 0 32px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #282828;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .option.selected .option-score {
+            background: var(--lime);
+            color: var(--bg);
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .email-card {
+            max-width: 620px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: clamp(24px, 5vw, 42px);
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        label {
+            display: grid;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            background: #121212;
+            border: 1.5px solid var(--border);
+            color: var(--text);
+            border-radius: var(--radius-btn);
+            padding: 14px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--lime);
+        }
+
+        textarea {
+            min-height: 96px;
+            resize: vertical;
+        }
+
+        .form-note {
+            color: var(--muted-2);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .results {
+            display: grid;
+            gap: 24px;
+        }
+
+        .results-header {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .section-card {
+            padding: clamp(20px, 4vw, 34px);
+        }
+
+        .section-kicker {
+            color: var(--lime);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .score-summary {
+            display: grid;
+            grid-template-columns: 180px minmax(0, 1fr);
+            gap: 28px;
+            align-items: center;
+        }
+
+        .score-ring {
+            width: 176px;
+            height: 176px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: conic-gradient(var(--lime) var(--score-deg, 0deg), #333333 0);
+            position: relative;
+        }
+
+        .score-ring::after {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border-radius: 50%;
+            background: var(--surface);
+        }
+
+        .score-number {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .score-number strong {
+            display: block;
+            font-size: 40px;
+            line-height: 1;
+            color: var(--lime);
+        }
+
+        .score-number span {
+            color: var(--muted);
+            font-weight: 800;
+        }
+
+        .zone-pill,
+        .small-pill {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+            min-height: 30px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .zone-red {
+            color: var(--red);
+            background: rgba(255, 77, 77, 0.1);
+            border: 1px solid rgba(255, 77, 77, 0.25);
+        }
+
+        .zone-yellow {
+            color: var(--yellow);
+            background: rgba(245, 197, 66, 0.1);
+            border: 1px solid rgba(245, 197, 66, 0.25);
+        }
+
+        .zone-green {
+            color: var(--green);
+            background: rgba(111, 226, 139, 0.1);
+            border: 1px solid rgba(111, 226, 139, 0.25);
+        }
+
+        .zone-elite {
+            color: var(--lime);
+            background: var(--lime-soft);
+            border: 1px solid var(--lime-border);
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .mini-card {
+            background: #151515;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: 18px;
+        }
+
+        .mini-card h3 {
+            font-size: 18px;
+        }
+
+        .mini-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .label-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .steps {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .step {
+            display: grid;
+            grid-template-columns: 38px minmax(0, 1fr);
+            gap: 14px;
+            align-items: start;
+            background: #151515;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: 16px;
+        }
+
+        .step-num {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--lime);
+            color: var(--bg);
+            font-weight: 800;
+        }
+
+        .step h3 {
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .step p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .plan-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: end;
+            margin-bottom: 18px;
+        }
+
+        .plan-progress {
+            width: min(300px, 100%);
+        }
+
+        .plan-progress-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .day-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .day-card {
+            background: #151515;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: 18px;
+            display: grid;
+            gap: 14px;
+        }
+
+        .day-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: start;
+        }
+
+        .day-num {
+            color: var(--lime);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 12px;
+        }
+
+        .day-card h3 {
+            font-size: 22px;
+        }
+
+        .info-block {
+            border-left: 3px solid var(--lime);
+            padding-left: 12px;
+        }
+
+        .info-block strong {
+            display: block;
+            font-size: 13px;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .info-block p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .checklist {
+            display: grid;
+            gap: 8px;
+        }
+
+        .checkline {
+            display: grid;
+            grid-template-columns: 20px minmax(0, 1fr);
+            gap: 10px;
+            align-items: start;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .checkline input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--lime);
+            margin-top: 2px;
+        }
+
+        .small-win {
+            color: var(--lime);
+            background: var(--lime-soft);
+            border: 1px solid var(--lime-border);
+            border-radius: var(--radius-btn);
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .tracker-grid {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .tracker-day {
+            display: grid;
+            grid-template-columns: 88px repeat(4, minmax(110px, 1fr)) minmax(170px, 1.2fr);
+            gap: 10px;
+            align-items: start;
+            background: #151515;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: 12px;
+        }
+
+        .tracker-day-title {
+            font-weight: 800;
+            color: var(--lime);
+            padding-top: 13px;
+        }
+
+        .tracker-day label {
+            gap: 6px;
+            font-size: 11px;
+        }
+
+        .tracker-day input,
+        .tracker-day select,
+        .tracker-day textarea {
+            padding: 10px;
+            min-height: 42px;
+            font-size: 14px;
+        }
+
+        .tracker-day textarea {
+            min-height: 42px;
+        }
+
+        .cta-card {
+            background: var(--lime);
+            color: var(--bg);
+            border-radius: var(--radius-card);
+            padding: clamp(24px, 5vw, 42px);
+            display: grid;
+            gap: 16px;
+        }
+
+        .cta-card h2,
+        .cta-card p {
+            color: var(--bg);
+        }
+
+        .cta-card .btn-primary {
+            background: var(--bg);
+            color: var(--text);
+            width: fit-content;
+        }
+
+        .cta-card .subcopy {
+            color: rgba(14, 14, 14, 0.72);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 860px) {
+            .hero,
+            .score-summary,
+            .two-col,
+            .day-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .score-summary {
+                justify-items: start;
+            }
+
+            .plan-header {
+                display: grid;
+                align-items: start;
+            }
+
+            .tracker-day {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .tracker-day-title {
+                grid-column: 1 / -1;
+                padding-top: 0;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .wrap {
+                width: min(100% - 24px, 1120px);
+            }
+
+            .topbar-note {
+                display: none;
+            }
+
+            .screen {
+                padding: 26px 0 48px;
+            }
+
+            .hero-panel {
+                padding: 18px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-actions {
+                grid-template-columns: 1fr;
+                display: grid;
+            }
+
+            .tracker-day {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions .btn-primary,
+            .hero-actions .btn-secondary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div class="wrap topbar-inner">
+                <div class="brand" aria-label="NORT">
+                    <div class="brand-mark">N</div>
+                    <div class="brand-name">Nort</div>
+                </div>
+                <div class="topbar-note">Fat Loss Recovery Reset</div>
+            </div>
+        </header>
+
+        <main>
+            <section class="screen active" id="screen-intro">
+                <div class="wrap hero">
+                    <div>
+                        <div class="eyebrow">Free 7-Day Recovery Plan</div>
+                        <h1>Find your Fat Loss Recovery Score.</h1>
+                        <p class="lead">Take the quiz and get a custom 7-day recovery reset plan based on your sleep, stress, evening routine, cravings, caffeine timing, and weekend control.</p>
+                        <div class="stats-grid" aria-label="Tool summary">
+                            <div class="stat"><strong>10</strong><span>Questions</span></div>
+                            <div class="stat"><strong>/30</strong><span>Recovery score</span></div>
+                            <div class="stat"><strong>7</strong><span>Day reset plan</span></div>
+                        </div>
+                        <div class="hero-actions">
+                            <button class="btn-primary" type="button" onclick="startQuiz()">Start the quiz</button>
+                            <button class="btn-secondary" type="button" onclick="scrollPreview()">What you get</button>
+                        </div>
+                    </div>
+                    <aside class="hero-panel" id="previewPanel">
+                        <div class="eyebrow">Your plan includes</div>
+                        <div class="score-preview">
+                            <h3>Your 7-Day Recovery Reset Plan</h3>
+                            <div class="meter" aria-hidden="true"><div class="meter-fill"></div></div>
+                            <div class="preview-row"><span>Score and zone</span><strong>Included</strong></div>
+                            <div class="preview-row"><span>Top 2 bottlenecks</span><strong>Included</strong></div>
+                            <div class="preview-row"><span>Start tonight steps</span><strong>Included</strong></div>
+                            <div class="preview-row"><span>Daily checklist</span><strong>Saved locally</strong></div>
+                            <div class="preview-row"><span>Bad night reset</span><strong>Included</strong></div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <section class="screen" id="screen-quiz">
+                <div class="wrap quiz-layout">
+                    <div class="progress-shell">
+                        <div class="progress-meta">
+                            <span id="questionProgress">Question 1 of 10</span>
+                            <span id="questionPercent">0%</span>
+                        </div>
+                        <div class="meter"><div class="meter-fill" id="quizProgressFill"></div></div>
+                    </div>
+                    <div class="question-card">
+                        <div class="eyebrow" id="questionArea">Sleep</div>
+                        <div class="question-text" id="questionText"></div>
+                        <div class="options" id="questionOptions"></div>
+                        <div class="quiz-actions">
+                            <button class="btn-ghost" type="button" id="backBtn" onclick="prevQuestion()">Back</button>
+                            <button class="btn-primary" type="button" id="nextBtn" onclick="nextQuestion()" disabled>Next</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="screen" id="screen-email">
+                <div class="wrap">
+                    <div class="email-card">
+                        <div class="eyebrow">Your plan is ready</div>
+                        <h2>Where should we send your recovery reset?</h2>
+                        <p class="subcopy">Enter your details to unlock your Fat Loss Recovery Score, recovery zone, top 2 bottlenecks, and personalised 7-day plan.</p>
+                        <form class="form-grid" id="leadForm" onsubmit="submitLead(event)">
+                            <label>
+                                First name
+                                <input id="firstName" name="first_name" type="text" autocomplete="given-name" required>
+                            </label>
+                            <label>
+                                Email
+                                <input id="email" name="email_address" type="email" autocomplete="email" required>
+                            </label>
+                            <button class="btn-primary btn-full" type="submit" id="emailSubmitBtn">Show my recovery plan</button>
+                            <p class="form-note">The app works online with a public link. Your plan progress and daily tracker save in this browser only.</p>
+                            <p class="form-note hidden" id="kitWarning">Kit form action is not configured yet, so this lead was saved locally and your result is shown for testing.</p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section class="screen" id="screen-results">
+                <div class="wrap results">
+                    <div class="results-header">
+                        <div class="eyebrow">Your results</div>
+                        <h1>Your 7-Day Recovery Reset Plan</h1>
+                        <p class="lead">Your plan is based on your answers. Focus on these two bottlenecks first. Do not try to fix everything.</p>
+                    </div>
+
+                    <section class="section-card" aria-labelledby="scoreTitle">
+                        <div class="section-kicker">Score Summary</div>
+                        <div class="score-summary">
+                            <div class="score-ring" id="scoreRing">
+                                <div class="score-number">
+                                    <strong id="scoreValue">0</strong>
+                                    <span>/30</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="label-row">
+                                    <span class="zone-pill" id="zonePill">Zone</span>
+                                </div>
+                                <h2 id="scoreTitle">You scored 0/30</h2>
+                                <p class="subcopy">Your score shows how well your current sleep, stress, evening routine, and recovery habits are supporting your fat loss.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="section-card" aria-labelledby="zoneHeadline">
+                        <div class="section-kicker">Recovery Zone Explanation</div>
+                        <h2 id="zoneHeadline"></h2>
+                        <p class="subcopy" id="zoneExplanation"></p>
+                    </section>
+
+                    <section class="section-card" aria-labelledby="bottlenecksTitle">
+                        <div class="section-kicker">Top 2 Bottlenecks</div>
+                        <h2 id="bottlenecksTitle">Focus on these two bottlenecks first</h2>
+                        <div class="two-col" id="bottleneckCards"></div>
+                    </section>
+
+                    <section class="section-card" aria-labelledby="startTonightTitle">
+                        <div class="section-kicker">Start Tonight</div>
+                        <h2 id="startTonightTitle">Start Here Tonight</h2>
+                        <p class="subcopy">Do not try to fix everything at once. Your only job tonight is to complete these 3 steps.</p>
+                        <div class="steps">
+                            <div class="step">
+                                <div class="step-num">1</div>
+                                <div><h3>Close the kitchen</h3><p>After your final planned meal or snack, put food away, brush your teeth, make a drink, and leave the kitchen.</p></div>
+                            </div>
+                            <div class="step">
+                                <div class="step-num">2</div>
+                                <div><h3>Empty your head</h3><p>Write down what is on your mind, what can wait until tomorrow, and your first task for the morning.</p></div>
+                            </div>
+                            <div class="step">
+                                <div class="step-num">3</div>
+                                <div><h3>Set up tomorrow</h3><p>Prepare one thing that makes fat loss easier tomorrow: gym clothes, a protein meal, walking shoes, lunch, or your water bottle.</p></div>
+                            </div>
+                        </div>
+                        <div class="hero-actions">
+                            <button class="btn-primary" type="button" onclick="document.getElementById('planSection').scrollIntoView({behavior: 'smooth'});">Show My 7-Day Plan</button>
+                        </div>
+                    </section>
+
+                    <section class="section-card" id="planSection" aria-labelledby="planTitle">
+                        <div class="plan-header">
+                            <div>
+                                <div class="section-kicker">Personalised 7-Day Recovery Plan</div>
+                                <h2 id="planTitle">Your 7-Day Recovery Reset Plan</h2>
+                                <p class="subcopy">Your goal is not perfection. Your goal is repeatability.</p>
+                            </div>
+                            <div class="plan-progress">
+                                <div class="plan-progress-top">
+                                    <span>7-Day Plan Progress</span>
+                                    <span id="planProgressText">0%</span>
+                                </div>
+                                <div class="meter"><div class="meter-fill" id="planProgressFill"></div></div>
+                            </div>
+                        </div>
+                        <div class="day-grid" id="dayCards"></div>
+                        <div class="hero-actions">
+                            <button class="btn-secondary" type="button" onclick="resetPlanProgress()">Reset plan progress</button>
+                        </div>
+                    </section>
+
+                    <section class="section-card" aria-labelledby="trackerTitle">
+                        <div class="section-kicker">Daily Tracking Checklist</div>
+                        <h2 id="trackerTitle">Track the next 7 days</h2>
+                        <p class="subcopy">Keep this simple. The point is to spot patterns, not build another full-time job.</p>
+                        <div class="tracker-grid" id="dailyTracker"></div>
+                    </section>
+
+                    <section class="section-card" aria-labelledby="badNightTitle">
+                        <div class="section-kicker">Bad Night Recovery Plan</div>
+                        <h2 id="badNightTitle">If You Have a Bad Night, Do This</h2>
+                        <p class="subcopy">One bad night does not ruin your fat loss. The danger is turning one bad night into three bad days.</p>
+                        <div class="steps">
+                            <div class="step"><div class="step-num">1</div><div><h3>Do not punish yourself.</h3></div></div>
+                            <div class="step"><div class="step-num">2</div><div><h3>Do not starve yourself.</h3></div></div>
+                            <div class="step"><div class="step-num">3</div><div><h3>Drink water.</h3></div></div>
+                            <div class="step"><div class="step-num">4</div><div><h3>Get outside light if possible.</h3></div></div>
+                            <div class="step"><div class="step-num">5</div><div><h3>Eat a protein-based first meal.</h3></div></div>
+                            <div class="step"><div class="step-num">6</div><div><h3>Walk for 10-20 minutes.</h3></div></div>
+                            <div class="step"><div class="step-num">7</div><div><h3>Return to your normal bedtime routine tonight.</h3></div></div>
+                        </div>
+                    </section>
+
+                    <section class="cta-card" aria-labelledby="ctaTitle">
+                        <h2 id="ctaTitle">Want a fat loss system built around your real life?</h2>
+                        <p>You now have your recovery plan. But recovery is only one part of the system. For sustainable fat loss, your nutrition, training, recovery, and tracking need to work together around your schedule.</p>
+                        <a id="coachingLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;">
+                            <button class="btn-primary" type="button">Apply For Coaching</button>
+                        </a>
+                        <p class="subcopy">Use this 7-day plan first. If you want help building the full system, apply below.</p>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const KIT_FORM_ACTION_URL = "PASTE_KIT_FORM_ACTION_URL_HERE";
+        const COACHING_APPLICATION_URL = "PASTE_COACHING_APPLICATION_URL_HERE";
+
+        const STORAGE = {
+            answers: "nortRecoveryQuiz.answers",
+            lead: "nortRecoveryQuiz.lead",
+            results: "nortRecoveryQuiz.results",
+            planChecklist: "nortRecoveryQuiz.planChecklist",
+            dailyTracker: "nortRecoveryQuiz.dailyTracker"
+        };
+
+        const areaLabels = {
+            sleep: "Sleep",
+            cravings: "Evening cravings",
+            stress: "Stress/wind-down",
+            caffeine: "Caffeine timing",
+            setup: "Next-day setup",
+            weekend: "Weekend control",
+            recovery: "Overall recovery"
+        };
+
+        const questions = [
+            {
+                area: "sleep",
+                text: "How consistent is your bedtime during a normal week?",
+                options: [
+                    { score: 0, text: "It changes most nights and I usually go to bed too late." },
+                    { score: 1, text: "I have a rough target, but I miss it more often than I hit it." },
+                    { score: 2, text: "I am within about 30-45 minutes most nights." },
+                    { score: 3, text: "My bedtime is consistent and protected most nights." }
+                ]
+            },
+            {
+                area: "sleep",
+                text: "How do you usually wake up?",
+                options: [
+                    { score: 0, text: "Tired, groggy, and already behind." },
+                    { score: 1, text: "Okay some days, wiped out other days." },
+                    { score: 2, text: "Mostly rested, with the occasional rough morning." },
+                    { score: 3, text: "Rested, clear, and ready to start." }
+                ]
+            },
+            {
+                area: "cravings",
+                text: "What happens after dinner?",
+                options: [
+                    { score: 0, text: "Random snacking usually starts." },
+                    { score: 1, text: "I snack if I am stressed, bored, or tired." },
+                    { score: 2, text: "I sometimes have a planned snack and stop there." },
+                    { score: 3, text: "I have a clear stopping point and rarely graze." }
+                ]
+            },
+            {
+                area: "stress",
+                text: "What does your wind-down routine look like?",
+                options: [
+                    { score: 0, text: "Work, scrolling, or stress goes right into bed with me." },
+                    { score: 1, text: "I try to switch off, but my brain stays busy." },
+                    { score: 2, text: "I have a few habits that help me wind down." },
+                    { score: 3, text: "I have a repeatable shutdown routine most nights." }
+                ]
+            },
+            {
+                area: "caffeine",
+                text: "When is your last caffeine on a normal day?",
+                options: [
+                    { score: 0, text: "Late afternoon, evening, or whenever I need it." },
+                    { score: 1, text: "Usually mid-afternoon, but it moves around." },
+                    { score: 2, text: "Usually early afternoon." },
+                    { score: 3, text: "I have a clear cut-off and stick to it." }
+                ]
+            },
+            {
+                area: "setup",
+                text: "How often do you prepare tomorrow before bed?",
+                options: [
+                    { score: 0, text: "Almost never. Tomorrow is tomorrow's problem." },
+                    { score: 1, text: "Only when I am already feeling organised." },
+                    { score: 2, text: "A few nights per week." },
+                    { score: 3, text: "Most nights I set up at least one thing." }
+                ]
+            },
+            {
+                area: "weekend",
+                text: "What usually happens Friday to Sunday?",
+                options: [
+                    { score: 0, text: "Weekends undo most of the work from the week." },
+                    { score: 1, text: "I have good intentions, but no real guardrails." },
+                    { score: 2, text: "I have some flexibility without going completely off." },
+                    { score: 3, text: "I can enjoy weekends without losing control." }
+                ]
+            },
+            {
+                area: "recovery",
+                text: "How does your body feel during a fat loss phase?",
+                options: [
+                    { score: 0, text: "Drained, sore, hungry, and hard to motivate." },
+                    { score: 1, text: "Manageable for a while, then I crash." },
+                    { score: 2, text: "Mostly fine, with a few low-energy days." },
+                    { score: 3, text: "Stable enough to train, work, and stick to the plan." }
+                ]
+            },
+            {
+                area: "stress",
+                text: "When stress spikes, what happens to your food choices?",
+                options: [
+                    { score: 0, text: "Food becomes the pressure release valve." },
+                    { score: 1, text: "I can hold it together for a while, then I cave." },
+                    { score: 2, text: "I sometimes use a better reset habit first." },
+                    { score: 3, text: "I have a reliable way to reset without using food." }
+                ]
+            },
+            {
+                area: "recovery",
+                text: "How repeatable is your evening routine?",
+                options: [
+                    { score: 0, text: "Not repeatable at all." },
+                    { score: 1, text: "It depends on the day." },
+                    { score: 2, text: "Repeatable on most normal weekdays." },
+                    { score: 3, text: "Simple, repeatable, and realistic even when busy." }
+                ]
+            }
+        ];
+
+        const zoneData = [
+            {
+                min: 0,
+                max: 9,
+                key: "red",
+                category: "Red Zone",
+                headline: "You are trying to lose fat in survival mode.",
+                explanation: "Your biggest issue probably is not discipline. It is that you are tired, stressed, under-recovered, and relying on willpower at the worst time of day. This is when cravings, skipped workouts, and 'I'll restart Monday' decisions usually show up."
+            },
+            {
+                min: 10,
+                max: 17,
+                key: "yellow",
+                category: "Yellow Zone",
+                headline: "Your recovery is inconsistent, and it is making fat loss harder.",
+                explanation: "You are doing some things right, but your routine probably changes too much from day to day. That makes hunger, cravings, energy, and motivation less predictable. You do not need a perfect routine. You need a repeatable one."
+            },
+            {
+                min: 18,
+                max: 24,
+                key: "green",
+                category: "Green Zone",
+                headline: "You have got a decent base, now tighten the weak spots.",
+                explanation: "Your recovery is supporting your fat loss in some areas, but there are probably one or two weak links causing cravings, low energy, or weekend inconsistency. Small improvements here can make your nutrition and training much easier to stick to."
+            },
+            {
+                min: 25,
+                max: 30,
+                key: "elite",
+                category: "Elite Zone",
+                headline: "Your recovery is a strength, protect it.",
+                explanation: "You already have strong recovery habits. Your next step is protecting those habits during busy weeks, stressful periods, travel, or weekends. The goal is not perfection. The goal is staying consistent when life gets messy."
+            }
+        ];
+
+        const bottlenecks = {
+            sleep: {
+                title: "Sleep",
+                means: "Your sleep timing, quality, or consistency is making recovery unpredictable.",
+                why: "Poor sleep makes hunger, cravings, training performance, and decision-making harder to control.",
+                tonight: "Choose a realistic bedtime target and get into bed within 30 minutes of it.",
+                habit: "Protect your bedtime window.",
+                focusCopy: "Your main focus this week is getting into bed within 30 minutes of your target. Do not worry about perfect sleep yet. First, build the rhythm.",
+                bonus: ["Set a wake-up time", "Reduce screens 30 minutes before bed", "Move phone away from bed", "Make the room cool and dark", "Avoid heavy meals right before bed"]
+            },
+            cravings: {
+                title: "Evening Cravings",
+                means: "Your day might be fine until night-time, then tired decisions take over.",
+                why: "Late grazing can erase a calorie deficit fast, especially when it becomes a stress or boredom habit.",
+                tonight: "Use the Kitchen Closed Rule after your final planned meal or snack.",
+                habit: "Create a clear eating stop point.",
+                focusCopy: "Your main focus this week is ending the day with a clear Kitchen Closed Rule. If you need an evening snack, plan it before cravings hit.",
+                bonus: ["Plan a protein-based evening snack", "Brush teeth after eating", "Make herbal tea or a zero-calorie drink", "Leave the kitchen", "Track whether cravings were hunger, stress, or boredom"]
+            },
+            stress: {
+                title: "Stress/Wind-Down",
+                means: "You are carrying work, pressure, and mental noise into the last part of the day.",
+                why: "When your brain stays switched on, food, scrolling, and poor sleep become easy escape routes.",
+                tonight: "Do a 3-minute stress dump before bed.",
+                habit: "Shut your brain down before bed.",
+                focusCopy: "Your main focus this week is creating a short shutdown routine so work stress does not turn into food, scrolling, or poor sleep.",
+                bonus: ["3-minute stress dump", "Write tomorrow's first task", "Stop work at a set time", "Take 5 slow breaths", "Use low-stimulation content only"]
+            },
+            caffeine: {
+                title: "Caffeine Timing",
+                means: "Caffeine may be helping your afternoon but costing your evening.",
+                why: "Late caffeine can reduce sleep quality even when you still fall asleep.",
+                tonight: "Set tomorrow's caffeine cut-off before the day starts.",
+                habit: "Move caffeine earlier.",
+                focusCopy: "Your main focus this week is setting a caffeine cut-off. You do not need to quit caffeine. You just need to stop letting it leak into your evening.",
+                bonus: ["Set a caffeine cut-off time", "Swap afternoon coffee for decaf", "Drink water before another coffee", "Avoid energy drinks late day", "Track sleep quality after earlier caffeine"]
+            },
+            setup: {
+                title: "Next-Day Setup",
+                means: "You are asking tomorrow's tired version of you to make too many decisions.",
+                why: "Fat loss gets harder when every meal, walk, workout, and routine needs fresh discipline.",
+                tonight: "Prepare one thing that makes tomorrow easier.",
+                habit: "Make tomorrow easier tonight.",
+                focusCopy: "Your main focus this week is preparing one thing each night so tomorrow's fat loss plan needs less discipline.",
+                bonus: ["Prep protein", "Fill water bottle", "Put shoes by the door", "Block training time", "Choose first meal"]
+            },
+            weekend: {
+                title: "Weekend Control",
+                means: "Your weekdays have structure, but weekends are too open-ended.",
+                why: "Friday to Sunday can erase Monday to Thursday if there are no flexible guardrails.",
+                tonight: "Choose one weekend guardrail before the weekend starts.",
+                habit: "Give your weekend guardrails.",
+                focusCopy: "Your main focus this week is building flexible weekend rules so Friday to Sunday does not erase Monday to Thursday.",
+                bonus: ["Protein-first meal", "Plan drinks before drinking", "Keep breakfast normal the next day", "Get a morning walk", "Choose one non-negotiable habit"]
+            },
+            recovery: {
+                title: "Overall Recovery",
+                means: "Your system has too many leaks, so everything feels harder than it should.",
+                why: "When recovery is low across the board, cravings, missed workouts, poor food choices, and low energy compound.",
+                tonight: "Pick one tiny recovery habit you can repeat tonight.",
+                habit: "Stop trying to fix everything.",
+                focusCopy: "Your main focus this week is choosing the smallest recovery habit you can repeat daily. Consistency beats a perfect plan you only follow once.",
+                bonus: ["Pick one habit only", "Repeat it every night", "Keep bedtime realistic", "Do not add extra rules", "Track energy each morning"]
+            }
+        };
+
+        const basePlan = [
+            {
+                theme: "Create your stopping point",
+                goal: "End the day with control instead of random grazing.",
+                action: "Use the Kitchen Closed Rule after your final planned meal or snack.",
+                checklist: ["Final meal or planned snack done", "Food put away", "Teeth brushed", "Drink made", "Kitchen lights off", "Leave the kitchen"],
+                win: "No random eating after the Kitchen Closed Rule."
+            },
+            {
+                theme: "Build your sleep target",
+                goal: "Create a realistic bedtime window you can repeat.",
+                action: "Choose a bedtime target and get into bed within 30 minutes of it.",
+                checklist: ["Caffeine cut-off set for tomorrow", "Bedtime target chosen", "Screens reduced before bed", "Room made cool, dark, and quiet", "Phone away from bed"],
+                win: "Get into bed within 30 minutes of your target."
+            },
+            {
+                theme: "Lower night-time stress",
+                goal: "Stop taking the whole day into bed with you.",
+                action: "Do a 3-minute stress dump.",
+                checklist: ["Write what is on your mind", "Write what can wait", "Write tomorrow's first task", "Take 5 slow breaths", "Stop work for the night"],
+                win: "Go to bed with tomorrow's first step already decided."
+            },
+            {
+                theme: "Make tomorrow easier",
+                goal: "Reduce the amount of discipline needed tomorrow.",
+                action: "Prepare one thing tonight that supports tomorrow's fat loss.",
+                checklist: ["Protein meal planned", "Water bottle filled", "Gym clothes or walking shoes ready", "Calendar checked", "First meal decided"],
+                win: "Wake up with one less decision to make."
+            },
+            {
+                theme: "Protect your weekend",
+                goal: "Stop weekends from undoing your weekdays.",
+                action: "Choose one weekend guardrail before the weekend starts.",
+                checklist: ["Protein-first meal planned", "Alcohol or takeaway decision made in advance", "Morning walk option chosen", "Normal breakfast planned for the next day", "One non-negotiable habit selected"],
+                win: "Have a plan before cravings, drinks, or social events happen."
+            },
+            {
+                theme: "Recover after a bad night",
+                goal: "Learn how to reset without guilt or restriction.",
+                action: "Use the Bad Night Recovery Plan if sleep, food, or stress went off track.",
+                checklist: ["No punishment cardio planned", "No extreme restriction planned", "Protein-based first meal chosen", "Walk or light movement planned", "Normal routine restarted"],
+                win: "Get back to normal faster."
+            },
+            {
+                theme: "Build your repeatable routine",
+                goal: "Turn the best parts of the week into your personal recovery system.",
+                action: "Review your week and choose your 3 non-negotiable recovery habits.",
+                checklist: ["Best habit from the week chosen", "Biggest trigger identified", "3 non-negotiables written down", "Bedtime target set", "Next week's first action planned"],
+                win: "Finish the week with a recovery routine you can repeat."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let answers = loadJson(STORAGE.answers, {});
+        let latestResults = loadJson(STORAGE.results, null);
+
+        function loadJson(key, fallback) {
+            try {
+                const value = localStorage.getItem(key);
+                return value ? JSON.parse(value) : fallback;
+            } catch (error) {
+                return fallback;
+            }
+        }
+
+        function saveJson(key, value) {
+            localStorage.setItem(key, JSON.stringify(value));
+        }
+
+        function showScreen(id) {
+            document.querySelectorAll(".screen").forEach(screen => screen.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function scrollPreview() {
+            document.getElementById("previewPanel").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function startQuiz() {
+            currentQuestion = 0;
+            answers = {};
+            saveJson(STORAGE.answers, answers);
+            renderQuestion();
+            showScreen("screen-quiz");
+        }
+
+        function renderQuestion() {
+            const q = questions[currentQuestion];
+            const answeredScore = answers[currentQuestion];
+            const pct = Math.round((currentQuestion / questions.length) * 100);
+            document.getElementById("questionProgress").textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            document.getElementById("questionPercent").textContent = `${pct}%`;
+            document.getElementById("quizProgressFill").style.width = `${pct}%`;
+            document.getElementById("questionArea").textContent = areaLabels[q.area];
+            document.getElementById("questionText").textContent = q.text;
+            document.getElementById("backBtn").disabled = currentQuestion === 0;
+            document.getElementById("nextBtn").disabled = answeredScore === undefined;
+            document.getElementById("nextBtn").textContent = currentQuestion === questions.length - 1 ? "See my result" : "Next";
+
+            const options = document.getElementById("questionOptions");
+            options.innerHTML = "";
+            q.options.forEach(option => {
+                const btn = document.createElement("button");
+                btn.className = "option";
+                btn.type = "button";
+                if (answeredScore === option.score) btn.classList.add("selected");
+                btn.innerHTML = `<span class="option-score">${option.score}</span><span>${option.text}</span>`;
+                btn.addEventListener("click", () => {
+                    answers[currentQuestion] = option.score;
+                    saveJson(STORAGE.answers, answers);
+                    renderQuestion();
+                });
+                options.appendChild(btn);
+            });
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion -= 1;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (answers[currentQuestion] === undefined) return;
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion += 1;
+                renderQuestion();
+                return;
+            }
+            latestResults = calculateResults();
+            saveJson(STORAGE.results, latestResults);
+            showScreen("screen-email");
+        }
+
+        function calculateResults() {
+            const areaStats = {};
+            Object.keys(areaLabels).forEach(area => {
+                areaStats[area] = { score: 0, max: 0, pct: 0 };
+            });
+
+            let totalScore = 0;
+            questions.forEach((question, index) => {
+                const score = Number(answers[index] ?? 0);
+                totalScore += score;
+                areaStats[question.area].score += score;
+                areaStats[question.area].max += 3;
+            });
+
+            Object.keys(areaStats).forEach(area => {
+                const stat = areaStats[area];
+                stat.pct = stat.max ? stat.score / stat.max : 1;
+            });
+
+            const priority = ["sleep", "cravings", "stress", "caffeine", "setup", "weekend", "recovery"];
+            const topBottlenecks = priority
+                .slice()
+                .sort((a, b) => {
+                    const diff = areaStats[a].pct - areaStats[b].pct;
+                    if (diff !== 0) return diff;
+                    return priority.indexOf(a) - priority.indexOf(b);
+                })
+                .slice(0, 2);
+
+            const zone = zoneData.find(item => totalScore >= item.min && totalScore <= item.max) || zoneData[0];
+            return { totalScore, areaStats, topBottlenecks, zone };
+        }
+
+        async function submitLead(event) {
+            event.preventDefault();
+            if (!latestResults) {
+                latestResults = calculateResults();
+                saveJson(STORAGE.results, latestResults);
+            }
+
+            const lead = {
+                firstName: document.getElementById("firstName").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                createdAt: new Date().toISOString()
+            };
+            saveJson(STORAGE.lead, lead);
+
+            if (KIT_FORM_ACTION_URL.includes("PASTE_")) {
+                document.getElementById("kitWarning").classList.remove("hidden");
+                renderResults();
+                showScreen("screen-results");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("fields[first_name]", lead.firstName);
+            formData.append("email_address", lead.email);
+            formData.append("tags", "nort-recovery-reset");
+
+            try {
+                await fetch(KIT_FORM_ACTION_URL, {
+                    method: "POST",
+                    body: formData,
+                    mode: "no-cors"
+                });
+            } catch (error) {
+                console.warn("Kit submission failed. Showing results anyway.", error);
+            }
+
+            renderResults();
+            showScreen("screen-results");
+        }
+
+        function renderResults() {
+            const results = latestResults || loadJson(STORAGE.results, null) || calculateResults();
+            latestResults = results;
+            saveJson(STORAGE.results, results);
+
+            const score = results.totalScore;
+            const zone = results.zone;
+            const scoreDeg = Math.round((score / 30) * 360);
+            document.getElementById("scoreRing").style.setProperty("--score-deg", `${scoreDeg}deg`);
+            document.getElementById("scoreValue").textContent = score;
+            document.getElementById("scoreTitle").textContent = `You scored ${score}/30`;
+
+            const zonePill = document.getElementById("zonePill");
+            zonePill.textContent = zone.category;
+            zonePill.className = `zone-pill zone-${zone.key}`;
+            document.getElementById("zoneHeadline").textContent = zone.headline;
+            document.getElementById("zoneExplanation").textContent = zone.explanation;
+
+            renderBottlenecks(results.topBottlenecks);
+            renderPlan(results.topBottlenecks);
+            renderTracker();
+            setupCoachingLink();
+        }
+
+        function renderBottlenecks(topTwo) {
+            const container = document.getElementById("bottleneckCards");
+            container.innerHTML = "";
+            topTwo.forEach((key, index) => {
+                const item = bottlenecks[key];
+                const card = document.createElement("article");
+                card.className = "mini-card";
+                card.innerHTML = `
+                    <div class="label-row">
+                        <span class="small-pill zone-elite">#${index + 1} bottleneck</span>
+                    </div>
+                    <h3>${item.title}</h3>
+                    <p><strong>What it means:</strong> ${item.means}</p>
+                    <p><strong>Why it affects fat loss:</strong> ${item.why}</p>
+                    <p><strong>What to do tonight:</strong> ${item.tonight}</p>
+                    <p><strong>Main habit for the next 7 days:</strong> ${item.habit}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderPlan(topTwo) {
+            const focus = bottlenecks[topTwo[0]];
+            const bonusSource = bottlenecks[topTwo[1]];
+            const checklistState = loadJson(STORAGE.planChecklist, {});
+            const container = document.getElementById("dayCards");
+            container.innerHTML = "";
+
+            basePlan.forEach((day, dayIndex) => {
+                const bonusStep = bonusSource.bonus[dayIndex % bonusSource.bonus.length];
+                const card = document.createElement("article");
+                card.className = "day-card";
+                card.innerHTML = `
+                    <div class="day-top">
+                        <div>
+                            <div class="day-num">Day ${dayIndex + 1}</div>
+                            <h3>${day.theme}</h3>
+                        </div>
+                    </div>
+                    <div class="info-block"><strong>Goal</strong><p>${day.goal}</p></div>
+                    <div class="info-block"><strong>Main action</strong><p>${day.action}</p></div>
+                    <div class="info-block"><strong>Your Focus Habit: ${focus.habit}</strong><p>${focus.focusCopy}</p></div>
+                    <div class="info-block"><strong>Bonus Step</strong><p>${bonusStep}</p></div>
+                    <div>
+                        <strong>Tonight's Checklist</strong>
+                        <div class="checklist">
+                            ${day.checklist.map((item, itemIndex) => {
+                                const id = `day-${dayIndex}-item-${itemIndex}`;
+                                const checked = checklistState[id] ? "checked" : "";
+                                return `<label class="checkline"><input type="checkbox" data-check-id="${id}" ${checked}><span>${item}</span></label>`;
+                            }).join("")}
+                        </div>
+                    </div>
+                    <div class="small-win"><strong>Small Win:</strong> ${day.win}</div>
+                `;
+                container.appendChild(card);
+            });
+
+            container.querySelectorAll("input[type='checkbox']").forEach(input => {
+                input.addEventListener("change", updatePlanProgress);
+            });
+            updatePlanProgress();
+        }
+
+        function updatePlanProgress() {
+            const checklistState = {};
+            const boxes = Array.from(document.querySelectorAll("[data-check-id]"));
+            boxes.forEach(box => {
+                checklistState[box.dataset.checkId] = box.checked;
+            });
+            saveJson(STORAGE.planChecklist, checklistState);
+
+            const total = boxes.length || 1;
+            const complete = boxes.filter(box => box.checked).length;
+            const pct = Math.round((complete / total) * 100);
+            document.getElementById("planProgressFill").style.width = `${pct}%`;
+            document.getElementById("planProgressText").textContent = `${pct}%`;
+        }
+
+        function resetPlanProgress() {
+            localStorage.removeItem(STORAGE.planChecklist);
+            localStorage.removeItem(STORAGE.dailyTracker);
+            renderResults();
+            document.getElementById("planSection").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function renderTracker() {
+            const state = loadJson(STORAGE.dailyTracker, {});
+            const container = document.getElementById("dailyTracker");
+            container.innerHTML = "";
+            for (let i = 1; i <= 7; i += 1) {
+                const day = state[i] || {};
+                const row = document.createElement("div");
+                row.className = "tracker-day";
+                row.innerHTML = `
+                    <div class="tracker-day-title">Day ${i}</div>
+                    <label>Recovery /7<input type="number" min="0" max="7" data-track-day="${i}" data-track-field="recovery" value="${day.recovery || ""}"></label>
+                    <label>Sleep 1-5<input type="number" min="1" max="5" data-track-day="${i}" data-track-field="sleep" value="${day.sleep || ""}"></label>
+                    <label>Energy<select data-track-day="${i}" data-track-field="energy"><option value=""></option><option ${day.energy === "Low" ? "selected" : ""}>Low</option><option ${day.energy === "Medium" ? "selected" : ""}>Medium</option><option ${day.energy === "High" ? "selected" : ""}>High</option></select></label>
+                    <label>Cravings<select data-track-day="${i}" data-track-field="cravings"><option value=""></option><option ${day.cravings === "Low" ? "selected" : ""}>Low</option><option ${day.cravings === "Medium" ? "selected" : ""}>Medium</option><option ${day.cravings === "High" ? "selected" : ""}>High</option></select></label>
+                    <label>Notes<textarea data-track-day="${i}" data-track-field="notes">${day.notes || ""}</textarea></label>
+                `;
+                container.appendChild(row);
+            }
+
+            container.querySelectorAll("[data-track-day]").forEach(input => {
+                input.addEventListener("input", saveTracker);
+                input.addEventListener("change", saveTracker);
+            });
+        }
+
+        function saveTracker() {
+            const state = {};
+            document.querySelectorAll("[data-track-day]").forEach(input => {
+                const day = input.dataset.trackDay;
+                const field = input.dataset.trackField;
+                state[day] = state[day] || {};
+                state[day][field] = input.value;
+            });
+            saveJson(STORAGE.dailyTracker, state);
+        }
+
+        function setupCoachingLink() {
+            const link = document.getElementById("coachingLink");
+            if (COACHING_APPLICATION_URL.includes("PASTE_")) {
+                link.removeAttribute("target");
+                link.href = "#";
+                link.addEventListener("click", event => {
+                    event.preventDefault();
+                    alert("Coaching application link is not configured yet.");
+                }, { once: true });
+            } else {
+                link.href = COACHING_APPLICATION_URL;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (latestResults) {
+                renderResults();
+            }
+        });
+    </script>
+</body>
+</html>
